@@ -1,0 +1,30 @@
+COLOCAR O SITE NO AR - pedropalamonicorretor.com.br
+(o banco já está pronto e este pacote já está ligado nele)
+
+PARTE 1 - SUBIR O SITE NA CLOUDFLARE
+1. Extraia este ZIP. Vai aparecer a pasta "site".
+2. Crie uma conta grátis em cloudflare.com (pode pular a parte de adicionar domínio por enquanto).
+3. No menu da esquerda: "Workers & Pages" > botão "Create" > aba "Pages" > "Upload assets".
+4. Nome do projeto: pedropalamoni > "Create project".
+5. Arraste a pasta "site" para a área indicada e clique em "Deploy site".
+6. Abra o endereço que termina em .pages.dev. Teste:
+   - os imóveis e as fotos aparecem;
+   - no rodapé, "Área do corretor" > entre com o e-mail e a senha que você criou no Supabase.
+
+PARTE 2 - LIGAR O DOMÍNIO
+1. No projeto pedropalamoni da Cloudflare, abra a aba "Custom domains" > "Set up a custom domain".
+2. Digite pedropalamonicorretor.com.br > "Continue".
+3. A Cloudflare vai pedir para adicionar o domínio à conta. Aceite, escolha o plano "Free"
+   e siga até ela mostrar DOIS "nameservers" (parecidos com ana.ns.cloudflare.com).
+4. Em outra aba, entre no registro.br > clique no domínio > "DNS" > "Alterar servidores DNS".
+   Apague o que estiver lá, cole os dois nameservers da Cloudflare e salve.
+5. Volte na Cloudflare e clique em "Check nameservers" / "Done".
+6. Espere. Normalmente leva de 15 minutos a algumas horas (às vezes até 24h).
+   A Cloudflare manda e-mail quando o domínio estiver ativo.
+7. Repita o passo 1 e 2 com www.pedropalamonicorretor.com.br, para o endereço com www também funcionar.
+
+PARTE 3 - ÚLTIMO AJUSTE NO SUPABASE
+Authentication > URL Configuration > Site URL: https://pedropalamonicorretor.com.br > Save.
+
+Pronto: https://pedropalamonicorretor.com.br abre o site, com cadeado.
+O que você salvar no painel aparece para todos os visitantes na hora.

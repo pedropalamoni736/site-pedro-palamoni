@@ -1,0 +1,16 @@
+ATUALIZAR O SITE (foto ampliada no anúncio)
+
+1. Extraia este ZIP no computador. Vai aparecer a pasta "site".
+2. Entre em dash.cloudflare.com com sua conta.
+3. No menu da esquerda: "Workers & Pages" (ou "Compute" > "Workers & Pages").
+4. Clique no projeto "pedropalamoni".
+5. Clique no botão "Criar implantação" (em inglês: "Create deployment").
+6. Arraste a pasta "site" para a área indicada e clique em
+   "Salvar e implantar" (em inglês: "Save and deploy").
+7. Pronto. Em 1 ou 2 minutos o .pages.dev e o .com.br já mostram a versão nova.
+   Se no celular ainda parecer igual, feche e abra o link de novo.
+
+Não precisa mexer no Supabase nem no domínio: os imóveis, o painel e as fotos
+continuam iguais. O que muda: dentro do anúncio, ao tocar na foto (ou no botão
+"Ampliar"), ela abre em tela cheia. Na tela cheia, toque na foto para dar zoom,
+toque de novo para voltar, e use as setas ou arraste para o lado para trocar de foto.

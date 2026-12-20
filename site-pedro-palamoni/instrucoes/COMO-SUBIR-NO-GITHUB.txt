@@ -1,0 +1,36 @@
+COMO GUARDAR NO GITHUB (cada projeto no seu próprio repositório privado)
+
+Você vai criar DOIS repositórios separados:
+- site-pedro-palamoni  (o site do corretor)
+- multi-whatsapp       (o Multi WhatsApp original)
+
+PARTE 1 - SITE DO CORRETOR
+1. Extraia o ZIP "site-pedro-palamoni.zip". Vai aparecer a pasta "site-pedro-palamoni".
+2. Entre em github.com com sua conta (ou crie uma grátis em "Sign up").
+3. No canto de cima, à direita, clique no "+" > "New repository".
+4. Repository name: site-pedro-palamoni
+5. Marque "Private" (MUITO IMPORTANTE: assim só você vê).
+6. Deixe o resto como está e clique em "Create repository".
+7. Na página que abrir, clique no link "uploading an existing file".
+8. Abra a pasta "site-pedro-palamoni" no computador, selecione TUDO que está
+   dentro dela (Ctrl+A): README.md e as pastas "site", "banco" e "instrucoes".
+9. Arraste para a página do GitHub. Espere a lista terminar de carregar
+   (uns 80 arquivos, 44 MB; pode levar alguns minutos).
+10. Clique no botão verde "Commit changes".
+11. Confira: abra site > fotos e veja se os 32 arquivos estão lá.
+
+PARTE 2 - MULTI WHATSAPP
+Mesmos passos 2 a 10, com o nome "multi-whatsapp" e "Private".
+No passo 8, arraste os arquivos do código do Multi WhatsApp original
+(package.json, main.js, preload.js, index.html...).
+NÃO arraste a pasta node_modules nem dist: são enormes e o programa recria sozinho.
+
+DICAS
+- Use o Chrome ou o Edge: eles aceitam arrastar pastas.
+- Não arraste o arquivo .zip: o GitHub guardaria o zip fechado, e não o código.
+- Limite pelo navegador: 25 MB por arquivo e 100 arquivos por envio.
+  O maior arquivo do site tem 3,3 MB. Se der erro, envie uma pasta de cada vez.
+
+PARA ATUALIZAR NO FUTURO
+Entre no repositório, vá até a pasta certa, "Add file" > "Upload files",
+arraste os arquivos novos (os de mesmo nome são substituídos) e "Commit changes".

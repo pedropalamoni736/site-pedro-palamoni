@@ -1,0 +1,58 @@
+SITE PEDRO PALAMONI CORRETOR - COLOCAR NO AR EM pedropalamonicorretor.com.br
+
+O que vai em cada lugar
+- Registro.br: o endereço pedropalamonicorretor.com.br (pago por ano).
+- Supabase (grátis): o banco com os imóveis, o login do painel e as fotos novas.
+- Cloudflare (grátis): onde ficam os arquivos do site (pasta "site").
+
+1) REGISTRAR O DOMÍNIO
+   1. Entre em registro.br e pesquise pedropalamonicorretor.com.br.
+   2. Se estiver disponível, crie sua conta com seu CPF e conclua o registro.
+   3. Guarde o login: no passo 4 você volta aqui para trocar o "DNS".
+
+2) CRIAR O BANCO NO SUPABASE
+   1. Crie uma conta grátis em supabase.com e clique em "New project".
+      Nome: pedro-palamoni. Região: South America (São Paulo).
+      Crie uma senha do banco e guarde (não é a senha do painel).
+   2. No menu da esquerda, abra "SQL Editor", cole todo o conteúdo do arquivo
+      configurar-banco.sql e clique em "Run". Deve aparecer "Success".
+   3. Abra "Authentication" > "Users" > "Add user" > "Create new user".
+      Coloque o e-mail e a senha que você vai usar no painel do site.
+      Marque "Auto Confirm User".
+   4. Ainda em "Authentication", nas configurações de login (Sign In / Providers),
+      desligue "Allow new users to sign up". Assim só você entra no painel.
+   5. Clique em "Connect" (ou Project Settings > API) e copie:
+      - Project URL (algo como https://xxxx.supabase.co)
+      - a chave "publishable" (ou "anon public")
+      Mande esses dois para o Claude. Eles não são senha: o site precisa deles.
+
+3) COLOCAR O SITE NA CLOUDFLARE
+   (use o pacote que o Claude devolver, já com o config.js preenchido)
+   1. Crie uma conta grátis em cloudflare.com.
+   2. Vá em "Workers & Pages" > "Create" > "Pages" > "Upload assets"
+      (ou use cloudflare.com/drop). Nome do projeto: pedropalamoni.
+   3. Arraste a pasta "site" e clique em "Deploy". O site já abre num
+      endereço que termina em .pages.dev.
+
+4) LIGAR O DOMÍNIO
+   1. No projeto da Cloudflare, abra "Custom domains" > "Set up a custom domain"
+      e digite pedropalamonicorretor.com.br.
+   2. A Cloudflare vai pedir para adicionar o domínio à sua conta e mostrar
+      dois "nameservers" (ex.: ana.ns.cloudflare.com e bob.ns.cloudflare.com).
+   3. No registro.br, abra o domínio > "DNS" > "Alterar servidores DNS",
+      cole os dois nameservers e salve.
+   4. Espere: costuma levar de alguns minutos a algumas horas. Depois disso,
+      https://pedropalamonicorretor.com.br abre o site, com cadeado.
+   5. No Supabase: Authentication > URL Configuration > Site URL =
+      https://pedropalamonicorretor.com.br
+
+5) USAR O PAINEL
+   No rodapé do site, clique em "Área do corretor" e entre com o e-mail e a
+   senha do passo 2.3. Tudo o que você salva aparece para todos os visitantes.
+
+Para trocar arquivos do site no futuro (só se o Claude mandar uma versão nova):
+Cloudflare > projeto pedropalamoni > "Create deployment" > arraste a pasta nova.
+
+Observação: no plano grátis do Supabase, o projeto pausa se ficar uma semana
+sem nenhum acesso. As visitas ao site contam como acesso. Se pausar, o Supabase
+manda e-mail e basta clicar para reativar.
